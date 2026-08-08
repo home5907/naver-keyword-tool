@@ -202,7 +202,8 @@ export default function Home() {
         <div className="eyebrow">NAVER SEARCH AD API</div>
         <h1>검색량을 보고,<br /><span>쓸 키워드만 고르세요.</span></h1>
         <p className="lead">
-          PC·모바일 검색량과 광고 경쟁도를 함께 분석해 블로그에서 먼저 공략할 키워드를 추천합니다.
+          네이버 키워드 검색량 조회부터 PC·모바일 검색량, 광고 경쟁도, 연관 키워드 추천까지
+          한 번에 확인할 수 있는 무료 키워드 분석 도구입니다.
         </p>
 
         <form className="searchBox" onSubmit={search}>
@@ -343,6 +344,53 @@ export default function Home() {
         ) : (
           <div className="empty">아직 조회한 키워드가 없어요.</div>
         )}
+      </section>
+
+
+      <section className="shell seoContent" aria-labelledby="seo-title">
+        <div className="seoIntro">
+          <div className="eyebrow">ABOUT KEYWORD INSIGHT</div>
+          <h2 id="seo-title">네이버 키워드 검색량 조회를 간편하게</h2>
+          <p>
+            블로그 제목이나 콘텐츠 주제를 정할 때 검색량을 먼저 확인하면
+            사람들이 실제로 찾는 키워드를 파악하는 데 도움이 됩니다.
+            Keyword Insight는 네이버 검색광고 API 데이터를 활용해
+            PC·모바일 월간 검색량과 경쟁도를 한 화면에서 확인할 수 있도록 만든 무료 조회 도구입니다.
+          </p>
+        </div>
+
+        <div className="seoCards">
+          <article>
+            <strong>키워드 검색량 조회</strong>
+            <p>
+              입력한 키워드의 PC 검색량, 모바일 검색량, 총 검색량을 구분해 확인할 수 있습니다.
+            </p>
+          </article>
+          <article>
+            <strong>연관 키워드 추천</strong>
+            <p>
+              검색한 키워드와 별도로 보조 키워드를 최대 20개까지 보여주고
+              검색수요와 광고 경쟁도를 반영한 추천점수를 제공합니다.
+            </p>
+          </article>
+          <article>
+            <strong>블로그 키워드 선정</strong>
+            <p>
+              추천점수순이나 검색량순으로 비교하고 CSV로 저장해
+              글 제목과 보조 키워드를 정리할 때 활용할 수 있습니다.
+            </p>
+          </article>
+        </div>
+
+        <div className="seoNote">
+          <h3>검색량과 경쟁도는 어떻게 활용하나요?</h3>
+          <p>
+            검색량이 높다고 무조건 좋은 키워드는 아닙니다. 검색수요가 충분하면서 경쟁 부담이
+            상대적으로 낮은 키워드를 함께 살펴보는 것이 좋습니다. 사이트의 추천점수는
+            검색수요 70%와 네이버 검색광고 경쟁도 30%를 반영한 참고용 지표이며,
+            실제 네이버 블로그 노출 순위를 보장하는 수치는 아닙니다.
+          </p>
+        </div>
       </section>
 
       <footer className="shell">Keyword Insight · Data via NAVER Search AD API</footer>
