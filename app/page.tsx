@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { createElement, FormEvent, useMemo, useState } from "react";
+import Script from "next/script";
 
 type Row = {
   keyword: string;
@@ -91,6 +92,7 @@ function csvEscape(value: unknown) {
 }
 
 export default function Home() {
+  const [view, setView] = useState<"keyword" | "blog">("keyword");
   const [keyword, setKeyword] = useState("");
   const [query, setQuery] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
@@ -189,6 +191,15 @@ export default function Home() {
   return (
     <main>
       <div className="gridBg" />
+      <Script src="/hangju-dashboard.js" strategy="afterInteractive" />
+      <nav className="shell v4-nav" aria-label="분석 메뉴">
+        <button type="button" aria-pressed={view === "keyword"} onClick={() => setView("keyword")}>키워드 검색량</button>
+        <button type="button" aria-pressed={view === "blog"} onClick={() => setView("blog")}>블로그 분석</button>
+      </nav>
+      <div className="shell" hidden={view !== "blog"}>
+        {createElement("hangju-dashboard")}
+      </div>
+      <div hidden={view !== "keyword"}>
 
       <section className="shell hero">
         <div className="brand">
@@ -393,6 +404,7 @@ export default function Home() {
         </div>
       </section>
 
+      </div>
       <footer className="shell">Keyword Insight · Data via NAVER Search AD API</footer>
     </main>
   );
